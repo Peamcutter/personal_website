@@ -1,0 +1,349 @@
+/* ==========================================================================
+   PEAM // PEERAPONG THAVEEMAITREE — CYBERPUNK HYPER-GRID STYLES
+   Palette: Pitch Black (#030306), Neon Pink (#ff007f), Acid Green (#00ff66),
+            Laser Red (#ff003c), Prismatic Rainbow
+   ========================================================================== */
+
+:root {
+  --bg-black: #030306;
+  --bg-panel: rgba(10, 8, 16, 0.84);
+  --pink: #ff007f;
+  --green: #00ff66;
+  --red: #ff003c;
+  --rainbow: linear-gradient(
+    90deg,
+    #ff007f 0%,
+    #ff003c 18%,
+    #ff9900 34%,
+    #00ff66 52%,
+    #00e5ff 70%,
+    #b300ff 86%,
+    #ff007f 100%
+  );
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-black);
+  color: #f4f4f8;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-black);
+  font-family: "Rajdhani", "Noto Sans Thai", sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--pink);
+  color: #000;
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--pink), var(--red), var(--green));
+  border-radius: 999px;
+}
+
+/* CRT Scanlines & Noise Overlay */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  opacity: 0.55;
+}
+
+.vignette-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 55%,
+    rgba(255, 0, 127, 0.08) 85%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+/* Animated Rainbow Text & Borders */
+.rainbow-text {
+  background: var(--rainbow);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowFlow 4s linear infinite;
+}
+
+.rainbow-bar {
+  background: var(--rainbow);
+  background-size: 250% 100%;
+  animation: rainbowFlow 3.5s linear infinite;
+}
+
+@keyframes rainbowFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 250% 50%;
+  }
+}
+
+/* Chamfered Cyberpunk Cut-Corner Cards */
+.cyber-card {
+  position: relative;
+  background: var(--bg-panel);
+  backdrop-filter: blur(12px);
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    22px 100%,
+    0 calc(100% - 22px)
+  );
+  border: 1px solid rgba(255, 0, 127, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cyber-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.75), rgba(0, 255, 102, 0.55), rgba(255, 0, 60, 0.75));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 0.25s ease;
+}
+
+.cyber-card:hover::before {
+  opacity: 1;
+}
+
+/* Rainbow Rotating Glow Card */
+.cyber-rainbow-box {
+  position: relative;
+  background: #06060b;
+  overflow: hidden;
+}
+
+.cyber-rainbow-box::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    #ff007f,
+    #ff003c,
+    #ff9900,
+    #00ff66,
+    #00e5ff,
+    #b300ff,
+    #ff007f
+  );
+  animation: spinBorder 5s linear infinite;
+  z-index: 0;
+}
+
+.cyber-rainbow-box::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: #06050c;
+  z-index: 1;
+}
+
+.cyber-rainbow-box > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes spinBorder {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Glitch Headline Effect */
+.glitch {
+  position: relative;
+  display: inline-block;
+  text-shadow:
+    -2px 0 var(--pink),
+    2px 0 var(--green);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: var(--pink);
+  z-index: -1;
+  animation: glitchSlice1 2.8s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  color: var(--green);
+  z-index: -2;
+  animation: glitchSlice2 2.2s infinite linear alternate-reverse;
+}
+
+@keyframes glitchSlice1 {
+  0%, 82%, 100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0);
+  }
+  84% {
+    clip-path: inset(12% 0 65% 0);
+    transform: translate(-5px, -2px);
+  }
+  88% {
+    clip-path: inset(58% 0 18% 0);
+    transform: translate(5px, 1px);
+  }
+  92% {
+    clip-path: inset(30% 0 42% 0);
+    transform: translate(-3px, 2px);
+  }
+}
+
+@keyframes glitchSlice2 {
+  0%, 78%, 100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0);
+  }
+  80% {
+    clip-path: inset(40% 0 38% 0);
+    transform: translate(5px, 2px);
+  }
+  85% {
+    clip-path: inset(8% 0 74% 0);
+    transform: translate(-4px, -1px);
+  }
+  90% {
+    clip-path: inset(72% 0 10% 0);
+    transform: translate(3px, -2px);
+  }
+}
+
+/* Neon Buttons */
+.cyber-btn {
+  position: relative;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.2s ease;
+}
+
+.cyber-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Marquee Ticker */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Skill Progress Fill Animation */
+.skill-fill {
+  width: 0%;
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Overdrive Mode */
+body.overdrive .crt-overlay {
+  opacity: 0.8;
+}
+
+body.overdrive .cyber-card {
+  animation: overdrivePulse 1.4s ease-in-out infinite alternate;
+}
+
+body.overdrive .glitch::before {
+  animation-duration: 0.7s;
+}
+
+body.overdrive .glitch::after {
+  animation-duration: 0.55s;
+}
+
+@keyframes overdrivePulse {
+  0% {
+    box-shadow: 0 0 16px rgba(255, 0, 127, 0.45), inset 0 0 12px rgba(0, 255, 102, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(0, 255, 102, 0.5), inset 0 0 16px rgba(255, 0, 60, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 24px rgba(255, 0, 60, 0.55), inset 0 0 16px rgba(255, 0, 127, 0.2);
+  }
+}
+
+/* Drum Pad Active Pulse */
+.drum-pad.active {
+  transform: scale(0.95);
+  filter: brightness(1.4);
+}

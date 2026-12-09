@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEAM // PEERAPONG THAVEEMAITREE — CYBERNETIC PORTFOLIO</title>
+  <meta name="description" content="Cyberpunk personal website of Peerapong (Peam) Thaveemaitree — C/C++/Python Developer, Robotics Competitor, AI & IoT Explorer, NECTEC Summer Research Applicant." />
+
+  <!-- Google Fonts: Cyber Display + Terminal Mono + Thai Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#030306',
+            obsidian: '#090710',
+            cyberpink: '#ff007f',
+            cybergreen: '#00ff66',
+            cyberred: '#ff003c',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'Noto Sans Thai', 'sans-serif'],
+            body: ['Rajdhani', 'Noto Sans Thai', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Noto Sans Thai', 'monospace'],
+          },
+          boxShadow: {
+            pink: '0 0 22px rgba(255, 0, 127, 0.55)',
+            green: '0 0 22px rgba(0, 255, 102, 0.5)',
+            red: '0 0 22px rgba(255, 0, 60, 0.55)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-void text-zinc-100 antialiased relative">
+
+  <!-- Background Canvas: Neon Cyber-Grid + Matrix Rain + Mouse Particles -->
+  <canvas id="cyber-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+  <!-- CRT Scanlines & Vignette -->
+  <div class="crt-overlay"></div>
+  <div class="vignette-overlay"></div>
+
+  <!-- Top Rainbow Energy Strip -->
+  <div class="fixed top-0 left-0 right-0 h-1 rainbow-bar z-50"></div>
+
+  <!-- HUD Navigation Bar -->
+  <header class="sticky top-1 z-40 mx-auto max-w-7xl px-3 sm:px-6 pt-3">
+    <nav class="cyber-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-pink">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 cyber-rainbow-box flex items-center justify-center rounded-sm">
+          <span class="font-display font-black text-sm text-white tracking-wider">P//M</span>
+        </div>
+        <div>
+          <div class="font-display font-extrabold text-sm sm:text-base tracking-widest text-white group-hover:text-cyberpink transition">
+            PEERAPONG<span class="text-cybergreen">.SYS</span>
+          </div>
+          <div class="font-mono text-[10px] text-cyberpink tracking-widest uppercase">
+            ID: PEAM-17 // GPAX 3.61
+          </div>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <div class="hidden lg:flex items-center gap-6 font-mono text-xs uppercase tracking-wider">
+        <a href="#about" class="hover:text-cyberpink transition" data-i18n="nav_about">[01] Profile</a>
+        <a href="#skills" class="hover:text-cybergreen transition" data-i18n="nav_skills">[02] Arsenal</a>
+        <a href="#awards" class="hover:text-cyberred transition" data-i18n="nav_awards">[03] Trophies</a>
+        <a href="#internship" class="hover:text-cyberpink transition" data-i18n="nav_intern">[04] Ops_Log</a>
+        <a href="#music" class="hover:text-cybergreen transition" data-i18n="nav_music">[05] Audio_FX</a>
+        <a href="#terminal-sec" class="hover:text-cyberred transition" data-i18n="nav_term">[06] Shell</a>
+        <a href="#contact" class="rainbow-text font-bold" data-i18n="nav_contact">[07] Uplink</a>
+      </div>
+
+      <!-- HUD Controls -->
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button"
+          class="cyber-btn px-3 py-1.5 bg-black/90 border border-cybergreen text-cybergreen font-mono text-xs font-bold hover:bg-cybergreen hover:text-black shadow-green">
+          EN / TH
+        </button>
+        <button id="overdrive-btn" type="button"
+          class="cyber-btn px-3 py-1.5 bg-cyberpink/20 border border-cyberpink text-cyberpink font-mono text-xs font-bold hover:bg-cyberpink hover:text-black shadow-pink">
+          ⚡ OVERDRIVE
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Live Marquee Ticker -->
+  <div class="relative z-20 mt-4 border-y border-cyberpink/40 bg-black/85 overflow-hidden py-1.5 font-mono text-xs uppercase tracking-widest">
+    <div class="marquee-track flex items-center gap-8 text-zinc-200">
+      <span class="text-cyberpink">◆ NECTEC SUMMER RESEARCH APPLICANT (MAR–APR 2570)</span>
+      <span class="text-cybergreen">◆ POSN COMPUTER CAMP 1 (สอวน.คอมฯ)</span>
+      <span class="text-cyberred">◆ ROBORAVE THAILAND 2026: ALPINE</span>
+      <span class="rainbow-text font-bold">◆ 7TH KIBO ROBOT PROGRAMMING CHALLENGE (NSTDA)</span>
+      <span class="text-cyberpink">◆ BODINDECHA M.5 KING'S CLASS // GPAX 3.61</span>
+      <span class="text-cybergreen">◆ C / C++ / PYTHON // CEFR B2 // HSK 1</span>
+      <span class="text-cyberred">◆ 1ST PLACE DRUMMER &amp; MEDIA DIRECTOR</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="text-cyberpink">◆ NECTEC SUMMER RESEARCH APPLICANT (MAR–APR 2570)</span>
+      <span class="text-cybergreen">◆ POSN COMPUTER CAMP 1 (สอวน.คอมฯ)</span>
+      <span class="text-cyberred">◆ ROBORAVE THAILAND 2026: ALPINE</span>
+      <span class="rainbow-text font-bold">◆ 7TH KIBO ROBOT PROGRAMMING CHALLENGE (NSTDA)</span>
+      <span class="text-cyberpink">◆ BODINDECHA M.5 KING'S CLASS // GPAX 3.61</span>
+      <span class="text-cybergreen">◆ C / C++ / PYTHON // CEFR B2 // HSK 1</span>
+      <span class="text-cyberred">◆ 1ST PLACE DRUMMER &amp; MEDIA DIRECTOR</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 pb-24">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="pt-10 pb-16 lg:pt-16 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-black/90 border border-cybergreen/70 font-mono text-xs text-cybergreen tracking-widest uppercase">
+          <span class="w-2.5 h-2.5 rounded-full bg-cybergreen animate-ping"></span>
+          <span data-i18n="hero_badge">SYSTEM ONLINE // READY FOR NECTEC R&amp;D</span>
+        </div>
+
+        <h1 class="font-display font-black leading-[0.98] tracking-tight">
+          <span class="block text-sm sm:text-base font-mono text-cyberpink tracking-[0.35em] mb-2" data-i18n="hero_alias">
+            CODENAME: PEAM // AGE 17
+          </span>
+          <span class="glitch block text-4xl sm:text-6xl xl:text-7xl text-white" data-text="PEERAPONG">
+            PEERAPONG
+          </span>
+          <span class="rainbow-text block text-3xl sm:text-5xl xl:text-6xl mt-1">
+            THAVEEMAITREE
+          </span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-zinc-300 max-w-2xl leading-relaxed font-medium" data-i18n="hero_sub">
+          M.5 Science-Math (<span class="text-cybergreen font-bold">King's Class</span>) developer at
+          <span class="text-cyberpink font-bold">Bodindecha (Sing Singhaseni) School</span>.
+          Building autonomous robots, crushing <span class="text-cyberred font-bold">C / C++ / Python</span> logic,
+          and targeting <span class="rainbow-text font-bold">AI, Robotics &amp; IoT Research @ NECTEC</span>.
+        </p>
+
+        <!-- Hero CTA Buttons -->
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#awards" class="cyber-btn px-6 py-3 bg-cyberpink text-black font-display font-extrabold text-sm tracking-wider uppercase shadow-pink hover:bg-white">
+            <span data-i18n="cta_trophies">INSPECT TROPHIES</span> ↗
+          </a>
+          <a href="#terminal-sec" class="cyber-btn px-6 py-3 bg-black/90 border-2 border-cybergreen text-cybergreen font-display font-bold text-sm tracking-wider uppercase shadow-green hover:bg-cybergreen hover:text-black">
+            <span data-i18n="cta_terminal">&gt;_ LAUNCH SHELL</span>
+          </a>
+          <a href="#contact" class="cyber-btn px-6 py-3 bg-black/90 border-2 border-cyberred text-cyberred font-display font-bold text-sm tracking-wider uppercase shadow-red hover:bg-cyberred hover:text-black">
+            <span data-i18n="cta_contact">DIRECT UPLINK</span>
+          </a>
+        </div>
+
+        <!-- Quick Telemetry Counters -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+          <div class="cyber-card p-3 border-cyberpink/50">
+            <div class="font-mono text-[11px] text-zinc-400">GPAX // KING'S</div>
+            <div class="font-display text-2xl font-black text-cyberpink">3.61</div>
+          </div>
+          <div class="cyber-card p-3 border-cybergreen/50">
+            <div class="font-mono text-[11px] text-zinc-400">CORE STACK</div>
+            <div class="font-display text-xl font-black text-cybergreen">C++ / C / PY</div>
+          </div>
+          <div class="cyber-card p-3 border-cyberred/50">
+            <div class="font-mono text-[11px] text-zinc-400">COMPETITIONS</div>
+            <div class="font-display text-2xl font-black text-cyberred">7+ WINS</div>
+          </div>
+          <div class="cyber-card p-3">
+            <div class="font-mono text-[11px] text-zinc-400">ENGLISH // CN</div>
+            <div class="font-display text-xl font-black rainbow-text">B2 // HSK1</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Cyber Core Visual HUD Card -->
+      <div class="lg:col-span-5">
+        <div class="cyber-rainbow-box p-[2px] rounded-sm shadow-pink tilt-card">
+          <div class="bg-[#05040b] p-6 space-y-5">
+            <div class="flex items-center justify-between font-mono text-xs border-b border-white/10 pb-3">
+              <span class="text-cybergreen">● UNIT_STATUS: ACTIVE</span>
+              <span id="hud-clock" class="text-cyberpink">00:00:00</span>
+            </div>
+
+            <!-- Procedural Cyberpunk Vector Avatar / Neural Emblem -->
+            <div class="relative mx-auto w-56 h-56 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border-2 border-dashed border-cyberpink/60 animate-[spin_12s_linear_infinite]"></div>
+              <div class="absolute inset-3 rounded-full border-2 border-cybergreen/60 animate-[spin_8s_linear_infinite_reverse]"></div>
+              <div class="absolute inset-6 rounded-full border border-cyberred/80 animate-pulse"></div>
+              <svg viewBox="0 0 200 200" class="w-44 h-44 drop-shadow-[0_0_16px_rgba(255,0,127,0.7)]">
+                <defs>
+                  <linearGradient id="cyberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff007f" />
+                    <stop offset="50%" stop-color="#00ff66" />
+                    <stop offset="100%" stop-color="#ff003c" />
+                  </linearGradient>
+                </defs>
+                <!-- Cyber Hex Core -->
+                <polygon points="100,14 176,57 176,143 100,186 24,143 24,57" fill="#090712" stroke="url(#cyberGrad)" stroke-width="4" />
+                <polygon points="100,32 160,66 160,134 100,168 40,134 40,66" fill="none" stroke="#ff007f" stroke-width="1.5" stroke-dasharray="6 4" />
+                <!-- Stylized Cyber Visor Silhouette -->
+                <circle cx="100" cy="84" r="26" fill="none" stroke="#00ff66" stroke-width="3" />
+                <rect x="74" y="76" width="52" height="14" rx="3" fill="#ff003c" opacity="0.85" />
+                <line x1="78" y1="83" x2="122" y2="83" stroke="#ffffff" stroke-width="2" />
+                <path d="M58 148 C64 118, 136 118, 142 148" fill="none" stroke="url(#cyberGrad)" stroke-width="4" />
+                <text x="100" y="164" text-anchor="middle" fill="#00ff66" font-family="Orbitron, sans-serif" font-size="11" font-weight="800">PEAM // M.5</text>
+              </svg>
+            </div>
+
+            <!-- Target Mission Box -->
+            <div class="bg-black/90 border border-cyberred/50 p-4 font-mono text-xs space-y-2">
+              <div class="flex justify-between">
+                <span class="text-cyberpink">TARGET_LAB:</span>
+                <span class="text-white font-bold">NECTEC (NSTDA)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-cybergreen">MISSION_WINDOW:</span>
+                <span class="text-white">MAR – APR 2570 (2027)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-cyberred">FOCUS_DOMAINS:</span>
+                <span class="text-white">CODE // AI // ROBOTICS // IoT</span>
+              </div>
+              <div class="pt-1">
+                <div class="flex justify-between text-[10px] text-zinc-400 mb-1">
+                  <span>RESEARCH DRIVE</span>
+                  <span class="text-cybergreen">100%</span>
+                </div>
+                <div class="h-2 bg-zinc-900 overflow-hidden">
+                  <div class="h-full rainbow-bar w-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01. PROFILE & EDUCATION ==================== -->
+    <section id="about" class="py-14 reveal">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-cyberpink text-sm font-bold">// 01</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-wider">
+          <span class="text-white" data-i18n="sec_about_1">NEURAL</span>
+          <span class="rainbow-text" data-i18n="sec_about_2">PROFILE</span>
+        </h2>
+        <div class="flex-1 h-[2px] rainbow-bar opacity-60"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 cyber-card p-6 sm:p-8 space-y-4">
+          <div class="font-mono text-xs text-cybergreen uppercase tracking-widest">
+            &gt; BIOGRAPHY_&_OBJECTIVE.DAT
+          </div>
+          <p class="text-lg text-zinc-200 leading-relaxed" data-i18n="about_p1">
+            I am a 17-year-old Mathayom 5 student passionate about <span class="text-cyberpink font-bold">Programming</span>,
+            <span class="text-cybergreen font-bold">Artificial Intelligence (AI)</span>,
+            <span class="text-cyberred font-bold">Robotics</span>, and <span class="rainbow-text font-bold">IoT</span>.
+            Armed with foundational coding skills in C, C++, and Python alongside sharp algorithmic logic forged in POSN Computer Camp and robotics arenas.
+          </p>
+          <p class="text-lg text-zinc-300 leading-relaxed" data-i18n="about_p2">
+            My mission for the Mar–Apr 2570 break is to join <span class="text-white font-bold">NECTEC</span> as a Summer Research Skill Intern—working side-by-side with researchers and experts to master real-world R&amp;D workflows, discover my deepest technical strengths, and power up toward university engineering.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 cyber-card p-6 sm:p-8 flex flex-col justify-between space-y-4 border-cybergreen/60">
+          <div>
+            <div class="font-mono text-xs text-cyberpink uppercase tracking-widest mb-2">
+              &gt; ACADEMIC_NODE
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white" data-i18n="edu_school">
+              Bodindecha (Sing Singhaseni) School
+            </h3>
+            <p class="text-cybergreen font-mono text-sm mt-1" data-i18n="edu_program">
+              Mathayom 5 // Science–Mathematics (King's Class)
+            </p>
+          </div>
+
+          <div class="bg-black/80 border border-cyberpink/40 p-4 flex items-center justify-between">
+            <div>
+              <div class="font-mono text-xs text-zinc-400">CUMULATIVE GPAX</div>
+              <div class="font-display text-4xl font-black rainbow-text">3.61</div>
+            </div>
+            <div class="text-right font-mono text-xs space-y-1">
+              <div class="text-cybergreen">ROOM: KING'S CLASS</div>
+              <div class="text-cyberred">TRACK: SCI-MATH</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. SKILLS & LANGUAGES ==================== -->
+    <section id="skills" class="py-14 reveal">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-cybergreen text-sm font-bold">// 02</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-wider">
+          <span class="text-white" data-i18n="sec_skills_1">TECH</span>
+          <span class="text-cyberpink" data-i18n="sec_skills_2">ARSENAL</span>
+        </h2>
+        <div class="flex-1 h-[2px] rainbow-bar opacity-60"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Programming Languages -->
+        <div class="cyber-card p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-cyberpink uppercase tracking-wider" data-i18n="skills_code_title">
+              &lt;/&gt; Programming Core
+            </h3>
+            <span class="font-mono text-xs text-cybergreen">[ALGO + ROBOTICS]</span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between font-mono text-sm mb-1.5">
+                <span class="text-white font-bold">C++ <span class="text-xs text-cyberpink">(POSN / Competitive / RoboRAVE)</span></span>
+                <span class="text-cyberpink font-bold">92%</span>
+              </div>
+              <div class="h-3 bg-zinc-900 border border-cyberpink/40 p-0.5">
+                <div class="skill-fill h-full bg-gradient-to-r from-cyberpink to-cyberred" data-width="92%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-sm mb-1.5">
+                <span class="text-white font-bold">C <span class="text-xs text-cybergreen">(Systems &amp; Logic Foundations)</span></span>
+                <span class="text-cybergreen font-bold">88%</span>
+              </div>
+              <div class="h-3 bg-zinc-900 border border-cybergreen/40 p-0.5">
+                <div class="skill-fill h-full bg-gradient-to-r from-cybergreen to-emerald-400" data-width="88%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-sm mb-1.5">
+                <span class="text-white font-bold">Python <span class="text-xs text-cyberred">(AI, Automation &amp; KIBO)</span></span>
+                <span class="text-cyberred font-bold">86%</span>
+              </div>
+              <div class="h-3 bg-zinc-900 border border-cyberred/40 p-0.5">
+                <div class="skill-fill h-full rainbow-bar" data-width="86%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2 font-mono text-xs">
+            <span class="px-2.5 py-1 bg-cyberpink/15 border border-cyberpink text-cyberpink">Logical Thinking</span>
+            <span class="px-2.5 py-1 bg-cybergreen/15 border border-cybergreen text-cybergreen">Autonomous Robotics</span>
+            <span class="px-2.5 py-1 bg-cyberred/15 border border-cyberred text-cyberred">Problem Solving</span>
+            <span class="px-2.5 py-1 bg-white/10 border border-white/40 text-white">Team Leadership</span>
+          </div>
+        </div>
+
+        <!-- Human Languages & Domain Focus -->
+        <div class="cyber-card p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-cybergreen uppercase tracking-wider" data-i18n="skills_lang_title">
+              🌐 Comms &amp; Protocols
+            </h3>
+            <span class="font-mono text-xs text-cyberred">[VERIFIED CERTS]</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-black/85 border border-cybergreen/50 p-4 space-y-1">
+              <div class="font-mono text-xs text-zinc-400">ENGLISH PROFICIENCY</div>
+              <div class="font-display text-3xl font-black text-cybergreen">CEFR B2</div>
+              <div class="font-mono text-xs text-zinc-300">Engenius English Certified</div>
+            </div>
+
+            <div class="bg-black/85 border border-cyberred/50 p-4 space-y-1">
+              <div class="font-mono text-xs text-zinc-400">CHINESE PROFICIENCY</div>
+              <div class="font-display text-3xl font-black text-cyberred">HSK 1</div>
+              <div class="font-mono text-xs text-zinc-300">Certified Proficiency</div>
+            </div>
+          </div>
+
+          <div class="bg-black/85 border border-cyberpink/50 p-4 space-y-2">
+            <div class="font-mono text-xs text-cyberpink uppercase">CREATIVE &amp; DIGITAL MEDIA STACK</div>
+            <p class="text-sm text-zinc-300" data-i18n="skills_media_desc">
+              Full-pipeline campaign media production: Banners, Posters, Video Editing, Sound Design, and Live Band Percussion.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. AWARDS & COMPETITIONS ==================== -->
+    <section id="awards" class="py-14 reveal">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-cyberred text-sm font-bold">// 03</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-wider">
+          <span class="text-white" data-i18n="sec_awards_1">ACADEMIC</span>
+          <span class="rainbow-text" data-i18n="sec_awards_2">TROPHIES</span>
+        </h2>
+        <div class="flex-1 h-[2px] rainbow-bar opacity-60"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Award 1 -->
+        <article class="cyber-card p-6 tilt-card border-cyberpink/60 hover:shadow-pink">
+          <div class="flex justify-between items-center font-mono text-xs mb-3">
+            <span class="px-2 py-0.5 bg-cyberpink text-black font-bold">OLYMPIC CAMP</span>
+            <span class="text-cyberpink">สอวน.คอมฯ</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="aw1_title">
+            POSN Computer Camp 1
+          </h3>
+          <p class="text-sm text-zinc-300" data-i18n="aw1_desc">
+            Selected for the prestigious POSN (สอวน.) Computer Olympiad Camp 1, sharpening competitive algorithms and C/C++ problem solving.
+          </p>
+        </article>
+
+        <!-- Award 2 -->
+        <article class="cyber-card p-6 tilt-card border-cybergreen/60 hover:shadow-green">
+          <div class="flex justify-between items-center font-mono text-xs mb-3">
+            <span class="px-2 py-0.5 bg-cybergreen text-black font-bold">1ST PLACE OVERALL</span>
+            <span class="text-cybergreen">MAHIDOL UNIV.</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="aw2_title">
+            Science &amp; Innovation Champion
+          </h3>
+          <p class="text-sm text-zinc-300" data-i18n="aw2_desc">
+            Winner of the Highest Overall Score in the "Opening the World of Science and Innovation" practical workshop by Mahidol University.
+          </p>
+        </article>
+
+        <!-- Award 3 -->
+        <article class="cyber-card p-6 tilt-card border-cyberred/60 hover:shadow-red">
+          <div class="flex justify-between items-center font-mono text-xs mb-3">
+            <span class="px-2 py-0.5 bg-cyberred text-white font-bold">AUTONOMOUS ROBOT</span>
+            <span class="text-cyberred">2026</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="aw3_title">
+            RoboRAVE Thailand 2026 – Alpine
+          </h3>
+          <p class="text-sm text-zinc-300" data-i18n="aw3_desc">
+            Programmed and engineered autonomous robotic control systems for the RoboRAVE Alpine challenge.
+          </p>
+        </article>
+
+        <!-- Award 4 -->
+        <article class="cyber-rainbow-box p-[2px] tilt-card shadow-pink">
+          <div class="bg-[#07050e] p-6 h-full">
+            <div class="flex justify-between items-center font-mono text-xs mb-3">
+              <span class="px-2 py-0.5 rainbow-bar text-black font-bold">SPACE ROBOTICS</span>
+              <span class="text-cybergreen animate-pulse">● ACTIVE RUN</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="aw4_title">
+              7th KIBO Robot Programming Challenge
+            </h3>
+            <p class="text-sm text-zinc-300" data-i18n="aw4_desc">
+              Currently competing in NSTDA SPACE Education's KIBO Challenge—coding autonomous astronaut-assistant robots on simulated ISS.
+            </p>
+          </div>
+        </article>
+
+        <!-- Award 5 -->
+        <article class="cyber-card p-6 tilt-card border-cyberpink/60 hover:shadow-pink">
+          <div class="flex justify-between items-center font-mono text-xs mb-3">
+            <span class="px-2 py-0.5 bg-cyberpink/20 border border-cyberpink text-cyberpink font-bold">SOFTWARE ENG</span>
+            <span class="text-zinc-400">THAMMASAT 2025</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="aw5_title">
+            TEP-TEPE Pre-Engineering 2025
+          </h3>
+          <p class="text-sm text-zinc-300" data-i18n="aw5_desc">
+            Completed the Software Engineering Workshop at Thammasat School of Engineering (TSE), Thammasat University.
+          </p>
+        </article>
+
+        <!-- Award 6 & 7 -->
+        <article class="cyber-card p-6 tilt-card border-cybergreen/60 hover:shadow-green">
+          <div class="flex justify-between items-center font-mono text-xs mb-3">
+            <span class="px-2 py-0.5 bg-cybergreen/20 border border-cybergreen text-cybergreen font-bold">2× GOLD MEDAL PBL</span>
+            <span class="text-cybergreen">BODINDECHA</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="aw6_title">
+            Dual PBL Gold Medalist
+          </h3>
+          <ul class="text-sm text-zinc-300 space-y-1 list-disc list-inside" data-i18n="aw6_desc">
+            <li>Gold Medal: Hydroponic Vegetable Cultivation</li>
+            <li>Gold Medal: Microbial Staining Dye from Blueberries</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 04. INTERNSHIP EXPERIENCE ==================== -->
+    <section id="internship" class="py-14 reveal">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-cyberpink text-sm font-bold">// 04</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-wider">
+          <span class="text-white" data-i18n="sec_intern_1">FIELD</span>
+          <span class="text-cybergreen" data-i18n="sec_intern_2">OPERATIONS</span>
+        </h2>
+        <div class="flex-1 h-[2px] rainbow-bar opacity-60"></div>
+      </div>
+
+      <div class="cyber-rainbow-box p-[2px] shadow-green">
+        <div class="bg-[#06050c] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <span class="px-3 py-1 bg-cybergreen text-black font-bold uppercase">INTERNSHIP LOG</span>
+              <span class="px-3 py-1 border border-cyberpink text-cyberpink">DURATION: 2 MONTHS</span>
+              <span class="px-3 py-1 border border-cyberred text-cyberred">ROLE: TEAM LEADER</span>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white" data-i18n="intern_company">
+              Global Technology Integrated Co., Ltd.
+            </h3>
+
+            <p class="text-zinc-300 text-base sm:text-lg leading-relaxed" data-i18n="intern_desc">
+              <strong class="text-cyberpink">Mission:</strong> Analyzed and resolved Facebook Page spam incidents.
+              Stepped up as <strong class="text-cybergreen">Team Leader</strong>—strategizing technical countermeasures,
+              delivering the main executive presentation, and summarizing operational frameworks and outcomes.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 bg-black/90 border border-white/15 p-5 font-mono text-xs space-y-3">
+            <div class="text-cyberpink font-bold border-b border-white/10 pb-2">&gt; EXEC_CHECKLIST</div>
+            <div class="flex items-center gap-2 text-cybergreen">
+              <span>[✓]</span> <span data-i18n="intern_c1">Spam Threat Analysis</span>
+            </div>
+            <div class="flex items-center gap-2 text-cybergreen">
+              <span>[✓]</span> <span data-i18n="intern_c2">Solution Architecture</span>
+            </div>
+            <div class="flex items-center gap-2 text-cybergreen">
+              <span>[✓]</span> <span data-i18n="intern_c3">Team Leadership</span>
+            </div>
+            <div class="flex items-center gap-2 text-cybergreen">
+              <span>[✓]</span> <span data-i18n="intern_c4">Lead Presentation &amp; Report</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. MUSIC, MEDIA & CYBER DRUM SYNTH ==================== -->
+    <section id="music" class="py-14 reveal">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-cybergreen text-sm font-bold">// 05</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-wider">
+          <span class="text-white" data-i18n="sec_music_1">AUDIO</span>
+          <span class="text-cyberred" data-i18n="sec_music_2">&amp; MEDIA OPS</span>
+        </h2>
+        <div class="flex-1 h-[2px] rainbow-bar opacity-60"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 cyber-card p-6 sm:p-8 space-y-5">
+          <div class="space-y-4">
+            <div class="border-l-4 border-cyberpink pl-4">
+              <div class="font-mono text-xs text-cyberpink">2567 (2024) // BODINDECHA ARTS &amp; MUSIC</div>
+              <h3 class="font-display text-xl font-bold text-white" data-i18n="m1_title">
+                1st Place Winner — String Combo Band (Drummer)
+              </h3>
+              <p class="text-sm text-zinc-300" data-i18n="m1_desc">
+                Delivered championship-winning live percussion at the Bodindecha Sports, Music, Arts &amp; Culture Festival.
+              </p>
+            </div>
+
+            <div class="border-l-4 border-cybergreen pl-4">
+              <div class="font-mono text-xs text-cybergreen">2568 (2025) // BODIN ACADEMIC EXPO 2025</div>
+              <h3 class="font-display text-xl font-bold text-white" data-i18n="m2_title">
+                Open House Featured Band Performer
+              </h3>
+              <p class="text-sm text-zinc-300" data-i18n="m2_desc">
+                Selected musician performing live at the school's Open House academic showcase.
+              </p>
+            </div>
+
+            <div class="border-l-4 border-cyberred pl-4">
+              <div class="font-mono text-xs text-cyberred">2569 (2026) // @chatbodin.official</div>
+              <h3 class="font-display text-xl font-bold text-white" data-i18n="m3_title">
+                Campaign Media Director &amp; Band Scout (1st Place Sr. High)
+              </h3>
+              <p class="text-sm text-zinc-300" data-i18n="m3_desc">
+                Produced all Color House President campaign media (banners, posters, video clips, stage sound FX) and led auditions selecting the 1st-place Senior High String Combo Band.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Neon Drum Synth -->
+        <div class="lg:col-span-5 cyber-card p-6 sm:p-8 flex flex-col justify-between space-y-4 border-cyberred/60">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-2">
+              <span class="text-cyberpink font-bold">CYBER_DRUM_SYNTH v1.0</span>
+              <span class="text-cybergreen">KEYS: [A] [S] [D] [F]</span>
+            </div>
+            <p class="text-sm text-zinc-400" data-i18n="drum_hint">
+              Tap the neon pads or press A / S / D / F to test Peam's championship drum synth!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-sound="kick" data-key="a"
+              class="drum-pad cyber-btn py-5 bg-cyberpink/15 border-2 border-cyberpink text-cyberpink font-display font-bold text-sm hover:bg-cyberpink hover:text-black">
+              [A] KICK_BASS
+            </button>
+            <button type="button" data-sound="snare" data-key="s"
+              class="drum-pad cyber-btn py-5 bg-cybergreen/15 border-2 border-cybergreen text-cybergreen font-display font-bold text-sm hover:bg-cybergreen hover:text-black">
+              [S] LASER_SNARE
+            </button>
+            <button type="button" data-sound="hihat" data-key="d"
+              class="drum-pad cyber-btn py-5 bg-cyberred/15 border-2 border-cyberred text-cyberred font-display font-bold text-sm hover:bg-cyberred hover:text-black">
+              [D] CYBER_HAT
+            </button>
+            <button type="button" data-sound="crash" data-key="f"
+              class="drum-pad cyber-btn py-5 bg-white/10 border-2 border-white text-white font-display font-bold text-sm hover:bg-white hover:text-black">
+              [F] RAINBOW_CRASH
+            </button>
+          </div>
+
+          <!-- Fake Visualizer Bars -->
+          <div id="drum-viz" class="h-10 flex items-end gap-1.5 bg-black/90 border border-white/10 p-2">
+            <div class="viz-bar flex-1 bg-cyberpink h-2 transition-all duration-100"></div>
+            <div class="viz-bar flex-1 bg-cyberred h-3 transition-all duration-100"></div>
+            <div class="viz-bar flex-1 bg-amber-400 h-2 transition-all duration-100"></div>
+            <div class="viz-bar flex-1 bg-cybergreen h-4 transition-all duration-100"></div>
+            <div class="viz-bar flex-1 bg-cyan-400 h-2 transition-all duration-100"></div>
+            <div class="viz-bar flex-1 bg-purple-500 h-3 transition-all duration-100"></div>
+            <div class="viz-bar flex-1 bg-cyberpink h-2 transition-all duration-100"></div>
+            <div class="viz-bar flex-1 bg-cybergreen h-3 transition-all duration-100"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. INTERACTIVE CYBER TERMINAL ==================== -->
+    <section id="terminal-sec" class="py-14 reveal">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-cyberpink text-sm font-bold">// 06</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-wider">
+          <span class="text-white" data-i18n="sec_term_1">INTERACTIVE</span>
+          <span class="rainbow-text" data-i18n="sec_term_2">SHELL</span>
+        </h2>
+        <div class="flex-1 h-[2px] rainbow-bar opacity-60"></div>
+      </div>
+
+      <div class="cyber-rainbow-box p-[2px]">
+        <div class="bg-[#040308] p-4 sm:p-6 font-mono text-sm">
+          <!-- Terminal Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-cyberred"></span>
+              <span class="w-3 h-3 rounded-full bg-cybergreen"></span>
+              <span class="w-3 h-3 rounded-full bg-cyberpink"></span>
+              <span class="ml-2 text-xs text-zinc-400">peam@bodindecha:~/nectec-mission$</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" class="cmd-chip px-2 py-0.5 border border-cyberpink/60 text-cyberpink hover:bg-cyberpink hover:text-black" data-cmd="whoami">whoami</button>
+              <button type="button" class="cmd-chip px-2 py-0.5 border border-cybergreen/60 text-cybergreen hover:bg-cybergreen hover:text-black" data-cmd="skills">skills</button>
+              <button type="button" class="cmd-chip px-2 py-0.5 border border-cyberred/60 text-cyberred hover:bg-cyberred hover:text-black" data-cmd="awards">awards</button>
+              <button type="button" class="cmd-chip px-2 py-0.5 border border-white/50 text-white hover:bg-white hover:text-black" data-cmd="overdrive">overdrive</button>
+              <button type="button" class="cmd-chip px-2 py-0.5 border border-zinc-600 text-zinc-300 hover:bg-zinc-700" data-cmd="help">help</button>
+            </div>
+          </div>
+
+          <!-- Terminal Output -->
+          <div id="term-output" class="h-60 overflow-y-auto space-y-1.5 text-xs sm:text-sm pr-2">
+            <div class="text-cybergreen">[BOOT] PEERAPONG_OS v2.570 initialized successfully.</div>
+            <div class="text-zinc-300">Type <span class="text-cyberpink font-bold">help</span> or click a command chip above to inspect Peam's dossier.</div>
+          </div>
+
+          <!-- Terminal Input -->
+          <form id="term-form" class="mt-4 flex items-center gap-2 border-t border-white/10 pt-3">
+            <span class="text-cyberpink font-bold">root@peam:~$</span>
+            <input id="term-input" type="text" autocomplete="off" placeholder="type command (whoami, skills, awards, intern, music, overdrive, clear)..."
+              class="flex-1 bg-transparent text-cybergreen placeholder-zinc-600 focus:outline-none font-mono text-sm" />
+            <button type="submit" class="px-3 py-1 bg-cybergreen text-black font-bold text-xs uppercase hover:bg-white">EXEC</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07. CONTACT UPLINK ==================== -->
+    <section id="contact" class="py-14 reveal">
+      <div class="cyber-card p-8 sm:p-12 text-center space-y-6 border-cyberpink/70">
+        <div class="font-mono text-xs text-cybergreen tracking-[0.3em] uppercase">
+          // ESTABLISH_COMMUNICATION_UPLINK
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-black uppercase">
+          <span class="text-white" data-i18n="contact_title1">CONNECT WITH</span>
+          <span class="rainbow-text">PEAM</span>
+        </h2>
+        <p class="text-zinc-300 max-w-xl mx-auto text-base sm:text-lg" data-i18n="contact_sub">
+          Open for NECTEC Summer Research Skill Internship (Mar–Apr 2570), Robotics &amp; AI collaborations, and software engineering challenges.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button type="button" data-copy="peerapong.thav@gmail.com"
+            class="copy-btn cyber-btn px-6 py-3.5 bg-cyberpink/15 border-2 border-cyberpink text-white font-mono text-sm hover:bg-cyberpink hover:text-black shadow-pink">
+            ✉ peerapong.thav@gmail.com <span class="text-xs opacity-75">[COPY]</span>
+          </button>
+
+          <button type="button" data-copy="099-757-6749"
+            class="copy-btn cyber-btn px-6 py-3.5 bg-cybergreen/15 border-2 border-cybergreen text-white font-mono text-sm hover:bg-cybergreen hover:text-black shadow-green">
+            ☎ 099-757-6749 <span class="text-xs opacity-75">[COPY]</span>
+          </button>
+
+          <a href="https://instagram.com/chatbodin.official" target="_blank" rel="noopener noreferrer"
+            class="cyber-btn px-6 py-3.5 bg-cyberred/15 border-2 border-cyberred text-white font-mono text-sm hover:bg-cyberred hover:text-black shadow-red">
+            ◈ @chatbodin.official
+          </a>
+        </div>
+
+        <div id="copy-toast" class="h-5 font-mono text-xs text-cybergreen opacity-0 transition-opacity duration-200">
+          COPIED TO CLIPBOARD // READY
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-20 border-t border-cyberpink/40 bg-black/90 py-6 text-center font-mono text-xs text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        &copy; 2026 <span class="text-cyberpink font-bold">PEERAPONG (PEAM) THAVEEMAITREE</span> // ALL RIGHTS RESERVED
+      </div>
+      <div class="rainbow-text font-bold">
+        BUILT WITH HTML + TAILWIND // CYBERPUNK EDITION
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
